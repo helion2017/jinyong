@@ -1,0 +1,15 @@
+# 本站为加密阅读站，正文与索引均以密文提供，禁止任何爬虫抓取与收录
+User-agent: *
+Disallow: /
+
+User-agent: Googlebot
+Disallow: /
+
+User-agent: Bingbot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: Sogou web spider
+Disallow: /

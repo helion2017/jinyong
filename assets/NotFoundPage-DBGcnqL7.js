@@ -1,0 +1,1 @@
+import{c as e,g as t,o as n,p as r}from"./index-nmko1nZT.js";var i=r();function a(){return e(`页面不存在`),(0,i.jsx)(`div`,{className:`container`,children:(0,i.jsx)(n,{message:`这一页不在书里。`,children:(0,i.jsx)(t,{className:`btn btn-primary`,to:`/`,children:`返回书架`})})})}export{a as default};

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow" />
+    <meta name="description" content="金庸与鲁迅作品纯前端阅读站：书架、目录与沉浸式阅读器。" />
+    <meta name="theme-color" content="#faf8f3" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239a3125'/%3E%3Ctext x='16' y='23' font-size='19' font-family='serif' text-anchor='middle' fill='%23fff8f3'%3E%E9%9B%A8%3C/text%3E%3C/svg%3E"
+    />
+    <title>听雨书斋 · 金庸与鲁迅作品阅读</title>
+    <style>html{background:#fbfaf7}html[data-theme=sepia]{background:#f4ecd8}html[data-theme=green]{background:#e8efe7}html[data-theme=night]{background:#14161a}#root:empty:after{content:"";background:inherit;position:fixed;top:0;bottom:0;left:0;right:0}</style>
+    <script>
+      // 在首次绘制前恢复主题与字号，避免白屏闪烁
+      (function () {
+        try {
+          var raw = localStorage.getItem('jinyong:settings');
+          if (!raw) return;
+          var state = (JSON.parse(raw) || {}).state || {};
+          var themes = ['paper', 'sepia', 'green', 'night'];
+          if (themes.indexOf(state.theme) >= 0) {
+            document.documentElement.dataset.theme = state.theme;
+          }
+          if (typeof state.fontSize === 'number') {
+            document.documentElement.style.setProperty('--reader-font-size', state.fontSize + 'px');
+          }
+        } catch (err) {
+          /* 忽略损坏的本地配置 */
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/jinyong/assets/index-nmko1nZT.js"></script>
+    <link rel="stylesheet" crossorigin href="/jinyong/assets/index-DChbfJVV.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

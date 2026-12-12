@@ -1,0 +1,1 @@
+{"v":1,"cipher":"AES-GCM","kdf":{"name":"PBKDF2","hash":"SHA-256","iterations":210000,"salt":"3TgJ1Zgwjq6o0FGonFVmKg=="},"check":{"iv":"q1Ol8kTw77EmQDhA","data":"OP6PTOFeI9EI9XEAKoTPxk/Id8cIKhQcIYAEIezJVeHFdPg1XsI5rjGfSex4AQ=="}}
