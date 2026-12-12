@@ -1,0 +1,30 @@
+{
+  "name": "jinyong-reader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "金庸·鲁迅 纯前端阅读站（本地阅读器）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && node scripts/search/build-index.mjs && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "data:import": "node scripts/import/index.mjs",
+    "data:search": "node scripts/search/build-index.mjs",
+    "deploy": "node scripts/deploy/gh-pages.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jszip": "^3.10.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "zustand": "^5.1.0"
+  }
+}

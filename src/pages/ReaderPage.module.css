@@ -1,0 +1,667 @@
+.reader {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.barInner {
+  height: var(--header-height);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 clamp(10px, 3vw, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.barLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.iconBtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--text-soft);
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+.iconBtn:hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.bookName {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.chapterName {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barRight {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.percent {
+  margin-right: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.toolBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--text-soft);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+.toolBtn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--text);
+}
+
+.toolBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.barProgress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  overflow: hidden;
+}
+
+.barProgress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--dur-1) linear;
+}
+
+.main {
+  padding-top: calc(var(--header-height) + 2px);
+  min-height: 100vh;
+}
+
+.statusWrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.article {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(30px, 5vw, 56px) clamp(20px, 5vw, 30px) clamp(56px, 8vw, 88px);
+}
+
+.chapterHead {
+  position: relative;
+  text-align: center;
+  padding-bottom: clamp(26px, 4vw, 38px);
+  margin-bottom: clamp(26px, 4vw, 40px);
+}
+
+/* 章首分隔：一条细线托住一枚菱形，作为篇与篇之间的停顿 */
+.chapterRule {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(300px, 72%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--reader-rule) 18%, var(--reader-rule) 82%, transparent);
+  transform: translateX(-50%);
+}
+
+.chapterRule::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.chapterKicker {
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.chapterTitle {
+  font-size: clamp(24px, 3.2vw, 33px);
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+/* 翻章后焦点会程序化落到标题上，不需要再画焦点框 */
+.chapterTitle:focus,
+.chapterTitle:focus-visible {
+  outline: none;
+}
+
+.chapterMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kindTag {
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.content {
+  min-height: 20vh;
+}
+
+.paraWrap {
+  position: relative;
+}
+
+.markBtn {
+  position: absolute;
+  left: -32px;
+  top: 0.62em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--muted);
+  opacity: 0;
+  transition:
+    opacity var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease);
+}
+
+.paraWrap:hover .markBtn,
+.markBtn:focus-visible {
+  opacity: 1;
+}
+
+.markBtn:hover {
+  background: var(--bg-subtle);
+  color: var(--accent);
+}
+
+.markBtn[data-on='true'] {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.markBtn[data-on='true'] svg {
+  fill: var(--accent);
+}
+
+.markBtn[data-on='true'] svg path {
+  stroke: var(--accent);
+}
+
+.paragraph {
+  margin: 0 0 0.88em;
+  font-family: var(--font-serif);
+  font-size: var(--reader-font-size);
+  line-height: 1.95;
+  letter-spacing: 0.012em;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  text-indent: 2em;
+  color: var(--text);
+  overflow-wrap: break-word;
+  font-feature-settings: 'kern' 1;
+  orphans: 2;
+  widows: 2;
+  hanging-punctuation: allow-end;
+}
+
+.hit {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.savedMark {
+  background: color-mix(in srgb, var(--selection) 78%, transparent);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.hitMark {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-bottom: 2px solid var(--accent);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.searchBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(18px, 3vw, 26px);
+  padding: 8px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-m);
+  background: var(--bg-subtle);
+  font-size: 12px;
+  color: var(--text-soft);
+  letter-spacing: 0.02em;
+}
+
+.searchBanner span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchBanner button {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.searchBanner button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.flash {
+  animation: target-flash 1.7s var(--ease) both;
+  border-radius: var(--radius-s);
+}
+
+@keyframes target-flash {
+  0%,
+  35% {
+    background: var(--selection);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.empty {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.more {
+  padding: 14px 0 30px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: clamp(36px, 6vw, 56px);
+  padding-top: clamp(22px, 4vw, 32px);
+  border-top: 1px solid var(--reader-rule);
+}
+
+.pagerLink {
+  display: flex;
+  flex-direction: column;
+  min-height: 82px;
+  padding: 15px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--bg-elevated);
+  transition:
+    border-color var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease),
+    box-shadow var(--dur-2) var(--ease);
+}
+
+.pagerLink:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-m);
+}
+
+.pagerNext {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.pagerLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.pagerTitle {
+  margin-top: 6px;
+  max-width: 100%;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pagerEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 82px;
+  padding: 15px 18px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-m);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.articleFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.articleFoot a {
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+
+.articleFoot a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.skeleton {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 60px) clamp(20px, 5vw, 30px);
+}
+
+.skelKicker,
+.skelTitle,
+.skelMeta,
+.skelLine {
+  display: block;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border) 45%, var(--bg-subtle) 65%);
+  background-size: 220% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.skelKicker {
+  width: 90px;
+  height: 11px;
+  margin: 0 auto 22px;
+}
+
+.skelTitle {
+  width: min(64%, 360px);
+  height: 30px;
+  margin: 0 auto 16px;
+}
+
+.skelMeta {
+  width: 160px;
+  height: 11px;
+  margin: 0 auto 40px;
+}
+
+.skelLines {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skelLine {
+  height: 14px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .barInner {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .percent {
+    display: none;
+  }
+
+  .toolBtn {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .toolBtn span {
+    display: none;
+  }
+
+  .chapterName {
+    font-size: 13px;
+  }
+
+  .article {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  /* 窄屏行宽有限，两端对齐会拉开字距，改为自然左对齐 */
+  .paragraph {
+    text-align: start;
+    text-justify: auto;
+  }
+
+  .pager {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pagerNext {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .pagerEmpty {
+    min-height: 62px;
+  }
+
+  .markBtn {
+    left: -19px;
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* 触屏设备没有悬停，段落书签按钮改为通过选中文字操作条完成 */
+@media (hover: none) {
+  .markBtn {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 关掉动画后仍然保留「已定位到该段」的视觉提示 */
+  .flash {
+    animation: none;
+    background: var(--selection);
+  }
+
+  .more {
+    animation: none;
+  }
+}
+
+@media print {
+  .reader {
+    min-height: 0;
+    background: #ffffff;
+  }
+
+  .main {
+    padding-top: 0;
+    min-height: 0;
+  }
+
+  .article {
+    max-width: 46em;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .chapterHead {
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .chapterKicker {
+    color: #444444;
+    letter-spacing: 0.24em;
+  }
+
+  .chapterTitle {
+    font-size: 20pt;
+    letter-spacing: 0.04em;
+  }
+
+  .chapterRule {
+    width: 100%;
+    background: #999999;
+  }
+
+  .chapterRule::after {
+    background: #666666;
+  }
+
+  .paragraph {
+    font-size: 11.5pt;
+    line-height: 1.75;
+    text-align: justify;
+    text-indent: 2em;
+    color: #111111;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .paraWrap {
+    break-inside: avoid;
+  }
+
+  .markBtn,
+  .searchBanner,
+  .skeleton,
+  .more {
+    display: none !important;
+  }
+}
